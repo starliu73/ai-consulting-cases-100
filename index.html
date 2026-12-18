@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 咨询案例库 100 例</title>
+<meta name="description" content="面向 AI 企业部署、供应链优化、SAP/ERP、HR 与供应链金融咨询场景的 100 个典型 AI 案例库，可搜索、按行业与能力域筛选。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F33'/%3E%3Cpath d='M16 20h32M16 32h22M16 44h28' stroke='%2300D4FF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a1018; --bg-2:#101a26; --card:#121e2c; --card-2:#162436;
+  --line:#223247; --line-2:#2c4058;
+  --text:#eef4fa; --text-2:#a9bbcd; --muted:#73899f;
+  --accent:#00d4ff; --accent-dim:#0b6b85;
+  --green:#2ecc9a; --amber:#e8b339; --red:#ff6b6b;
+  --radius:14px; --shadow:0 8px 30px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,Segoe UI,sans-serif;
+  line-height:1.65;font-size:15px}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{background:radial-gradient(1000px 420px at 15% -20%,#123249 0%,var(--bg-2) 55%,var(--bg) 100%);
+  border-bottom:1px solid var(--line);padding:56px 0 44px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,rgba(0,212,255,.05) 50%,transparent 100%)}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,46px);margin:12px 0 10px;letter-spacing:-.02em;line-height:1.2}
+h1 span{color:var(--accent)}
+.lead{color:var(--text-2);max-width:760px;font-size:16px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;position:relative;z-index:1}
+.stat{background:rgba(18,30,44,.8);border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:118px}
+.stat b{display:block;font-size:24px;color:var(--accent);line-height:1.2}
+.stat small{color:var(--muted);font-size:12px}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:20;background:rgba(10,16,24,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 320px;position:relative}
+.search input{width:100%;background:var(--card);border:1px solid var(--line-2);color:var(--text);
+  border-radius:10px;padding:11px 14px 11px 38px;font-size:14px;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,.12)}
+.search::before{content:"⌕";position:absolute;left:14px;top:6px;color:var(--accent);font-size:20px}
+select{background:var(--card);border:1px solid var(--line-2);color:var(--text);border-radius:10px;
+  padding:11px 12px;font-size:14px;outline:none;cursor:pointer;max-width:190px}
+select:focus{border-color:var(--accent)}
+button{background:var(--card);border:1px solid var(--line-2);color:var(--text-2);border-radius:10px;
+  padding:11px 14px;font-size:14px;cursor:pointer;transition:.15s}
+button:hover{color:var(--accent);border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#04212b;font-weight:700}
+button.primary:hover{background:#4ce0ff;color:#04212b}
+.count{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+.count b{color:var(--accent)}
+
+/* section */
+main{padding:34px 0 60px}
+.sec-title{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+.sec-title h2{font-size:20px;margin:0}
+.sec-title span{color:var(--muted);font-size:13px}
+
+/* distribution */
+.dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:36px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 14px;font-size:15px;color:var(--text)}
+.bar-row{display:grid;grid-template-columns:120px 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:12px}
+.bar-row .lbl{color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{background:var(--bg-2);border-radius:5px;height:8px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent-dim),var(--accent));border-radius:5px}
+.bar-row .num{color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  cursor:pointer;transition:.18s;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card:hover{border-color:var(--accent-dim);transform:translateY(-2px)}
+.card.open{border-color:var(--accent);background:var(--card-2)}
+.card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--line-2);color:var(--text-2);white-space:nowrap}
+.badge.ind{color:var(--accent);border-color:var(--accent-dim);background:rgba(0,212,255,.07)}
+.badge.dom{color:var(--green);border-color:#235b4a}
+.badge.mat{color:var(--green);border-color:#235b4a}
+.badge.mat.m2{color:var(--amber);border-color:#5b4a23}
+.badge.mat.m3{color:var(--red);border-color:#5b2b2b}
+.id{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.scene{font-size:18px;font-weight:700;margin:0 0 4px;color:var(--text)}
+.profile{color:var(--muted);font-size:12px;margin:0 0 12px}
+.field{margin:0 0 10px}
+.field .k{display:block;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.field .v{color:var(--text-2);font-size:13.5px;margin:0}
+.result{background:rgba(46,204,154,.08);border-left:3px solid var(--green);border-radius:0 8px 8px 0;
+  padding:8px 12px;margin:4px 0 12px}
+.result .k{color:var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.detail{display:none;border-top:1px solid var(--line-2);margin-top:14px;padding-top:14px}
+.card.open .detail{display:block}
+.detail .field{margin-bottom:12px}
+.detail .k{color:var(--accent)}
+.hint{color:var(--muted);font-size:11px;margin-top:10px;text-align:right}
+
+.empty{text-align:center;color:var(--muted);padding:60px 20px;border:1px dashed var(--line-2);border-radius:var(--radius)}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--bg-2);padding:28px 0;color:var(--muted);font-size:12.5px}
+footer b{color:var(--text-2)}
+footer ul{margin:8px 0 0;padding-left:20px}
+footer li{margin:4px 0}
+@media(max-width:640px){
+  header{padding:38px 0 30px}
+  .grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:96px 1fr 30px}
+  .count{margin-left:0;width:100%}
+  select{flex:1 1 45%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">AI Consulting · Case Library</div>
+    <h1>AI 咨询案例库 <span>100 例</span></h1>
+    <p class="lead">覆盖 AI 企业部署、供应链优化、SAP/ERP、HR 与供应链金融咨询场景。每条案例包含客户画像、业务痛点、AI 方案、量化成效、落地难点、可复用方法论与咨询切入点——售前找切入、方案做类比、交付查风险。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap ctrl-row">
+    <div class="search"><input id="q" type="search" placeholder="搜索痛点、方案、技术、成效、标签…" autocomplete="off"></div>
+    <select id="f-ind"><option value="">全部行业</option></select>
+    <select id="f-dom"><option value="">全部能力域</option></select>
+    <select id="f-mat"><option value="">全部成熟度</option></select>
+    <button id="reset">重置</button>
+    <button id="export" class="primary">导出当前结果 CSV</button>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="sec-title"><h2>案例分布</h2><span>点击条目前往筛选对应分组</span></div>
+  <div class="dist">
+    <div class="panel"><h3>按行业</h3><div id="dist-ind"></div></div>
+    <div class="panel"><h3>按核心能力域</h3><div id="dist-dom"></div></div>
+  </div>
+
+  <div class="sec-title"><h2>案例清单</h2><span id="subtitle">点击卡片展开详情</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">没有匹配的案例，试试调整筛选条件。</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>使用边界：</b>本案例库为基于典型行业实践综合整理的示范性案例库，企业画像、投入与成效数字均为示意，不对应任何真实客户或项目，不可作为对外承诺或投标业绩使用。
+    <ul>
+      <li>对外使用前请按客户实际数据校准投入、周期与成效口径；医疗、金融、教育等监管行业方案须叠加合规审查。</li>
+      <li>推荐用法：按行业 + 痛点筛 3–5 个最相近案例 → 取咨询切入点 → 对齐成效指标 → 用落地难点提前排雷。</li>
+    </ul>
+  </div>
+</footer>
+
+<script id="case-data" type="application/json">[{"id":"001","industry":"制造业与供应链","scene":"需求预测","profile":"汽车零部件 Tier1，多品种小批量","pain":"月度预测依赖销售经验，偏差约 35%，缺货与积压并存","solution":"融合历史订单、促销日历与宏观因子的时序预测，输出 SKU×周粒度并嵌入 S&OP","domain":"预测与优化","tech":"LightGBM、Prophet、外部因子","weeks":12,"cost":45,"result":"预测 MAPE 从 35% 降至 18%，安全库存下降 22%，缺货率下降 40%","maturity":"规模化","difficulty":"历史数据口径不统一，销售对模型信任不足","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：统一预测层级与基线对照，单品类验证后推广","entry":"以“预测偏差导致缺货与积压”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"需求预测;S&OP;库存"},{"id":"002","industry":"制造业与供应链","scene":"智能排产","profile":"电子制造 EMS，多工厂多产线","pain":"插单频繁，计划员排产需 4 小时且产能冲突多","solution":"以约束规划与强化学习生成可行排程，联动 ERP 工单自动下发","domain":"智能决策","tech":"APS、OR-Tools、强化学习","weeks":16,"cost":80,"result":"排产时间从 4 小时降至 10 分钟，交期达成率提升 14 个百分点","maturity":"试点验证","difficulty":"工艺约束多且频繁变更，计划员抵触","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：把换线时间、模具约束显式建模，保留人工调整入口","entry":"以“排产靠人拍板、交期总在救火”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"APS;排产;交期"},{"id":"003","industry":"制造业与供应链","scene":"预测性维护","profile":"注塑与冲压车间","pain":"非计划停机每月 20 小时，维修被动","solution":"采集振动、温度与电流信号做异常检测，提前 7 天推送维护工单","domain":"预测与优化","tech":"时序异常检测、边缘采集","weeks":14,"cost":60,"result":"非计划停机减少 45%，设备综合效率 OEE 提升 8 个百分点","maturity":"规模化","difficulty":"传感器布点成本高，故障样本稀少","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先选高价值瓶颈设备，用无监督异常检测冷启动","entry":"以“设备突然停机拖垮交付”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"预测性维护;IoT;OEE"},{"id":"004","industry":"制造业与供应链","scene":"视觉质检","profile":"3C 结构件工厂","pain":"外观缺陷人工漏检率约 8%，质检人力紧张","solution":"部署视觉检测模型于产线边缘盒子，缺陷实时报警并自动分类","domain":"视觉与感知","tech":"缺陷检测、边缘推理、主动学习","weeks":10,"cost":55,"result":"漏检率降至 1.5%，单线质检人力减少 6 人","maturity":"规模化","difficulty":"缺陷样本不均衡，光照变化影响稳定性","method":"先采集并标注典型缺陷样本，边缘侧小步试点，关注漏检率与误报率的平衡；本例要点：用主动学习补样本，固化光照与拍摄工位","entry":"以“人工目检漏检引发客户投诉”切入，用“人工质检/巡检漏检风险”切入，争取一条产线或一个点位做 POC","tags":"视觉质检;边缘;3C"},{"id":"005","industry":"制造业与供应链","scene":"供应商风险","profile":"整车厂供应链团队","pain":"断供预警滞后，靠电话问询供应商","solution":"汇聚新闻、工商、舆情与交付数据构建供应商知识图谱，分级预警","domain":"知识与洞察","tech":"知识图谱、NLP、多源情报","weeks":12,"cost":70,"result":"风险事件平均提前 21 天预警，紧急缺料次数下降 35%","maturity":"试点验证","difficulty":"外部数据噪音大，误报消耗跟进精力","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先做重点物料清单，建立误报反馈闭环","entry":"以“关键供应商断供没有提前量”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"供应链风险;知识图谱;预警"},{"id":"006","industry":"制造业与供应链","scene":"支出分析","profile":"集团制造采购中心","pain":"采购支出分散在各系统，品类视角缺失","solution":"解析合同与发票文本做品类聚类，可视化支出结构与集中度","domain":"知识与洞察","tech":"NLP 抽取、聚类、BI","weeks":10,"cost":40,"result":"识别可整合品类 12 个，年节约采购成本约 6%","maturity":"规模化","difficulty":"合同格式不统一，科目映射耗时长","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先做高金额合同样本，建立科目映射字典","entry":"以“采购支出说不清、议价没抓手”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"Spend分析;采购;合同解析"},{"id":"007","industry":"制造业与供应链","scene":"仓储优化","profile":"电商区域仓","pain":"拣选路径长，人均拣选效率低","solution":"基于订单关联规则优化库位，并重排拣选路径","domain":"预测与优化","tech":"关联规则、路径优化、WMS 集成","weeks":8,"cost":35,"result":"平均拣选距离缩短 28%，人均拣选效率提升 23%","maturity":"规模化","difficulty":"WMS 接口改造周期长，作业习惯难改","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先在单仓分区试点，用拣选距离指标对齐","entry":"以“拣选员一天跑十几公里”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"仓储优化;库位;路径"},{"id":"008","industry":"制造业与供应链","scene":"安全库存","profile":"医药制造企业","pain":"关键原料缺货与呆滞库存同时存在","solution":"按需求分布与服务水平分层建模，动态测算安全库存与补货点","domain":"预测与优化","tech":"需求分布建模、蒙特卡洛仿真","weeks":12,"cost":50,"result":"库存周转天数下降 19%，缺货率下降 30%","maturity":"试点验证","difficulty":"服务水平目标未达成共识，数据粒度粗","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先对齐服务水平和呆滞口径，仿真后再调参","entry":"以“库存高企还总缺料”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"安全库存;仿真;医药"},{"id":"009","industry":"制造业与供应链","scene":"工艺优化","profile":"精细化工企业","pain":"反应釜良率波动大，靠老师傅调参","solution":"用贝叶斯优化搜索温度与配比参数空间，给出工艺窗口建议","domain":"智能决策","tech":"贝叶斯优化、DOE、实验设计","weeks":16,"cost":90,"result":"目标产品收率提升 3.2 个百分点，批次波动下降","maturity":"试点验证","difficulty":"实验成本高，工艺人员担心黑箱","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：限定参数边界并保留实验记录，逐步扩大推荐范围","entry":"以“良率是靠师傅经验调出来的”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"工艺优化;贝叶斯;化工"},{"id":"010","industry":"制造业与供应链","scene":"能耗优化","profile":"钢铁制造企业","pain":"峰谷电价下用电成本高，负荷不可控","solution":"负荷预测结合生产计划做优化调度，错峰安排高耗工序","domain":"预测与优化","tech":"负荷预测、线性规划","weeks":14,"cost":75,"result":"峰段用电占比下降 11%，吨钢电费下降约 4%","maturity":"试点验证","difficulty":"生产计划与能源系统割裂","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先做单分厂试点，把能源约束纳入排程","entry":"以“电费账单居高不下”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"能耗优化;调度;双碳"},{"id":"011","industry":"制造业与供应链","scene":"质量根因","profile":"半导体晶圆厂","pain":"缺陷归因靠人工排查，周期两周","solution":"构建工艺-设备-缺陷知识图谱结合因果分析，定位高相关工序","domain":"知识与洞察","tech":"知识图谱、因果推断","weeks":16,"cost":95,"result":"根因定位从 2 周缩短至 2 天，重复缺陷下降 25%","maturity":"试点验证","difficulty":"数据分散在 MES 与检测系统，口径不一致","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先统一缺陷分类体系，再用历史批次回溯验证","entry":"以“同一缺陷反复出现却查不出原因”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"质量根因;因果;半导体"},{"id":"012","industry":"制造业与供应链","scene":"运输优化","profile":"制造企业物流部","pain":"干线运输装载率低，运费逐年上涨","solution":"整合订单、车型与路网约束做配载与路径优化","domain":"预测与优化","tech":"运筹优化、地图服务","weeks":12,"cost":60,"result":"平均装载率提升 16 个百分点，年运费下降 9%","maturity":"规模化","difficulty":"承运商配合度低，装卸时间约束多变","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先用历史运单回测节约空间，再选区域试点","entry":"以“运费涨价但车没装满”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"运输优化;配载;地图"},{"id":"013","industry":"制造业与供应链","scene":"计划助手","profile":"制造企业计划部","pain":"计划员每天跨系统查库存与产能，沟通反复","solution":"搭建对接 ERP/MES 的计划 Copilot，自然语言查询并生成异常清单","domain":"对话与客服","tech":"LLM Agent、RAG、系统集成","weeks":12,"cost":65,"result":"计划员日常查询耗时下降 60%，异常响应速度翻倍","maturity":"试点验证","difficulty":"ERP 数据权限与接口限制多","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：先做只读查询助手，确认准确后再扩展写操作","entry":"以“计划员天天在群里问数据”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"Copilot;ERP;计划"},{"id":"014","industry":"制造业与供应链","scene":"备件预测","profile":"工程机械制造商","pain":"售后备件SKU 上万，库存高且缺件并存","solution":"基于故障记录与设备役龄做需求预测与分仓配置","domain":"预测与优化","tech":"生存分析、时序预测","weeks":14,"cost":70,"result":"备件库存金额下降 18%，急件满足率提升 20 个百分点","maturity":"规模化","difficulty":"故障上报不完整，机型配件关系复杂","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先梳理机型-配件映射，从高值备件切入","entry":"以“备件压了很多钱还总缺件”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"备件;售后;需求预测"},{"id":"015","industry":"制造业与供应链","scene":"标书助手","profile":"工业装备企业","pain":"投标标书编写每次耗时两周","solution":"构建企业知识库与标书模板，自动抽取资质与技术方案生成初稿","domain":"内容生成","tech":"RAG、文档生成、模板引擎","weeks":8,"cost":35,"result":"标书初稿时间从 2 周降至 2 天，格式错误明显减少","maturity":"规模化","difficulty":"商务条款需严格核对，历史文档版本混乱","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：先治理文档库与模板，设置商务条款人工终审","entry":"以“标书每次都通宵赶工”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"标书;RAG;文档生成"},{"id":"016","industry":"制造业与供应链","scene":"安全识别","profile":"制造工厂 EHS 部门","pain":"安全违规靠巡查，发现滞后","solution":"用视频识别未戴安全帽、越界与明火等违规行为并实时告警","domain":"视觉与感知","tech":"行为识别、视频分析","weeks":10,"cost":45,"result":"违规发现及时率提升 70%，可记录事故下降 30%","maturity":"试点验证","difficulty":"摄像头覆盖不足，夜间误报较多","method":"先采集并标注典型缺陷样本，边缘侧小步试点，关注漏检率与误报率的平衡；本例要点：先覆盖高风险工位，用告警分级降低误报干扰","entry":"以“安全隐患只能事后追查”切入，用“人工质检/巡检漏检风险”切入，争取一条产线或一个点位做 POC","tags":"EHS;视频识别;安全"},{"id":"017","industry":"制造业与供应链","scene":"OEE 分析","profile":"食品制造企业","pain":"设备数据散落在多个系统，报表靠手工汇总","solution":"打通产线数据并生成 OEE 看板，LLM 自动解读损失原因","domain":"知识与洞察","tech":"数据集成、BI、LLM 解读","weeks":10,"cost":40,"result":"报表编制时间从 3 天降至实时，损失原因定位更快","maturity":"规模化","difficulty":"设备协议老旧，采集点不足","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先做关键设备接入，用最小数据集验证价值","entry":"以“OEE 数据每周才算得出来”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"OEE;BI;数据集成"},{"id":"018","industry":"制造业与供应链","scene":"询报价自动化","profile":"零部件制造企业","pain":"采购询价邮件往来平均 5 天","solution":"Agent 自动分解物料清单、发送询价并汇总比价表","domain":"流程自动化","tech":"Agent、邮件自动化、NLP","weeks":12,"cost":50,"result":"询报价周期从 5 天降至 1.5 天，比价覆盖面扩大","maturity":"试点验证","difficulty":"供应商邮箱与格式各异，报价口径不一","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先覆盖标准化物料，设置报价解析人工复核","entry":"以“询价来回邮件太耗时间”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"询报价;Agent;采购"},{"id":"019","industry":"制造业与供应链","scene":"需求洞察","profile":"消费品企业市场部","pain":"新品方向靠直觉，市场趋势判断滞后","solution":"聚合电商评论、社媒与搜索趋势，生成品类机会与卖点洞察","domain":"知识与洞察","tech":"舆情分析、LLM 摘要、趋势挖掘","weeks":8,"cost":30,"result":"新品概念验证周期缩短 40%，卖点命中率提升","maturity":"试点验证","difficulty":"外部数据噪音大，结论难落地","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：限定目标品类，用销售数据回测洞察有效性","entry":"以“新品开发全凭拍脑袋”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"市场洞察;舆情;新品"},{"id":"020","industry":"制造业与供应链","scene":"异常 Copilot","profile":"制造工厂生产部","pain":"产线异常处理靠老师傅，知识难沉淀","solution":"将 SOP、设备手册与历史工单做成问答库，现场语音问答","domain":"对话与客服","tech":"RAG、语音交互、知识库","weeks":10,"cost":38,"result":"异常处理平均时间下降 35%，新员工上手周期缩短一半","maturity":"规模化","difficulty":"文档更新不及时，答案可信度需保障","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：建立文档责任制与答案溯源，先做高频异常","entry":"以“老师傅一退休经验就没了”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"SOP;知识库;Copilot"},{"id":"021","industry":"制造业与供应链","scene":"碳足迹核算","profile":"出口型制造企业","pain":"海外客户要求产品碳足迹披露，核算无从下手","solution":"采集能耗与物料数据，按标准自动核算并生成披露报告","domain":"内容生成","tech":"数据采集、规则引擎、报告生成","weeks":12,"cost":55,"result":"单产品核算从 3 周降至 3 天，通过客户审核","maturity":"试点验证","difficulty":"边界与方法学争议大，数据缺口多","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：先选单一产品做完整链路，明确核算边界","entry":"以“客户要碳足迹报告却交不出”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"碳足迹;ESG;报告生成"},{"id":"022","industry":"制造业与供应链","scene":"多级库存协同","profile":"汽车供应链","pain":"整车厂与 Tier1/Tier2 间牛鞭效应明显","solution":"搭建多级库存数字孪生，仿真不同补货策略的波动","domain":"智能决策","tech":"数字孪生、系统动力学仿真","weeks":18,"cost":110,"result":"库存波动幅度下降 27%，紧急拉料次数减少 40%","maturity":"概念验证","difficulty":"跨企业数据共享意愿低","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先做单条关键物料链路，建立数据保密边界","entry":"以“链条越长库存越失真”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"数字孪生;库存;协同"},{"id":"023","industry":"零售与电商","scene":"智能选品","profile":"时装零售连锁","pain":"选品靠买手经验，滞销款占比高","solution":"融合历史销售、流行趋势与社群信号做候选款评分","domain":"预测与优化","tech":"多模态模型、时序预测","weeks":10,"cost":40,"result":"首单售罄率提升 12 个百分点，滞销款下降 18%","maturity":"试点验证","difficulty":"趋势信号主观，买手不完全信任","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：做选品建议与买手决策对照复盘","entry":"以“每季压货全靠猜”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"选品;时尚;零售"},{"id":"024","industry":"零售与电商","scene":"个性推荐","profile":"综合电商平台","pain":"首页推荐点击率低，长尾商品无曝光","solution":"向量召回叠加精排模型，引入实时行为特征","domain":"预测与优化","tech":"向量检索、排序模型","weeks":12,"cost":65,"result":"推荐点击率提升 18%，长尾商品成交占比提升","maturity":"规模化","difficulty":"冷启动与实时特征链路复杂","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先优化单一流量位，建立线上实验机制","entry":"以“推荐位流量浪费严重”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"推荐系统;向量;排序"},{"id":"025","industry":"零售与电商","scene":"智能客服","profile":"电商品牌旗舰店","pain":"大促期间客服排队，重复问题占比 70%","solution":"以商品与订单知识库构建多轮客服机器人，复杂问题转人工","domain":"对话与客服","tech":"RAG、多轮对话、意图识别","weeks":8,"cost":35,"result":"自动解决率 65%，平均响应从 5 分钟降至 8 秒","maturity":"规模化","difficulty":"促销规则频繁变动，答错引发投诉","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：把规则变更纳入知识更新流程，设置转人工阈值","entry":"以“大促客服直接被问爆”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"客服;RAG;电商"},{"id":"026","industry":"零售与电商","scene":"商品文案","profile":"跨境电商卖家","pain":"上万 SKU 文案靠人工写，多语言成本高","solution":"按卖点模板批量生成标题与详情，支持多语种本地化","domain":"内容生成","tech":"LLM、模板引擎、多语翻译","weeks":6,"cost":20,"result":"单 SKU 文案成本下降 80%，上架速度提升 3 倍","maturity":"规模化","difficulty":"生成内容易同质化，平台合规风险","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：建立卖点事实库与违禁词校验，人工抽检","entry":"以“上新速度跟不上货架”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"文案生成;跨境;电商"},{"id":"027","industry":"零售与电商","scene":"价格优化","profile":"连锁零售企业","pain":"定价靠经验，促销折扣一刀切","solution":"估计品类价格弹性并结合竞品监控，给出分店动态定价建议","domain":"智能决策","tech":"弹性模型、竞品爬虫、优化","weeks":14,"cost":60,"result":"促销毛利提升 5%，价格倒挂现象减少","maturity":"试点验证","difficulty":"竞品数据合规与准确性存疑","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：限定非敏感品类试点，人工审批价格变更","entry":"以“促销打完折反而不赚钱”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"定价;弹性;零售"},{"id":"028","industry":"零售与电商","scene":"门店客流","profile":"连锁便利店","pain":"排班靠店长经验，高峰人手不足","solution":"视觉客流统计结合时段预测，优化排班与陈列","domain":"预测与优化","tech":"客流统计、时序预测","weeks":10,"cost":45,"result":"高峰缺人投诉下降 40%，人效提升 12%","maturity":"试点验证","difficulty":"摄像头安装与隐私合规需协调","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先做样板门店， anonymized 统计不涉个人","entry":"以“门店忙的时候总缺人”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"客流;排班;门店"},{"id":"029","industry":"零售与电商","scene":"退货分析","profile":"电商平台运营","pain":"退货率上升但原因归类粗放","solution":"对退货原因与评论文本做聚类，定位商品与描述问题","domain":"知识与洞察","tech":"NLP 聚类、情感分析","weeks":8,"cost":30,"result":"定位高退货 SKU 37 个，整改后退货率下降 6%","maturity":"规模化","difficulty":"原因填写随意，文本噪声大","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：用多源文本交叉验证，聚焦高频类目","entry":"以“退货率高却不知道怪谁”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"退货;评论分析;电商"},{"id":"030","industry":"零售与电商","scene":"营销归因","profile":"快消品牌市场部","pain":"多渠道投放 ROI 说不清，预算分配凭感觉","solution":"用多触点归因与增量实验测算渠道贡献","domain":"预测与优化","tech":"归因模型、因果推断、实验设计","weeks":12,"cost":55,"result":"预算重新分配后获客成本下降 15%","maturity":"试点验证","difficulty":"渠道数据割裂，归因口径争议","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先统一渠道标识，做小预算增量实验","entry":"以“一半广告费不知道花哪了”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"营销归因;因果;预算"},{"id":"031","industry":"零售与电商","scene":"直播助手","profile":"品牌直播团队","pain":"直播话术依赖主播状态，转化波动大","solution":"基于商品卖点与历史高转化话术生成脚本与实时提示","domain":"内容生成","tech":"LLM、话术挖掘、实时提示","weeks":6,"cost":25,"result":"单场 GMV 提升 9%，新人主播培训周期缩短","maturity":"试点验证","difficulty":"话术合规与夸张宣传风险","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：建立违禁词库并人工审核脚本","entry":"以“主播状态决定一场直播成败”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"直播;话术;内容生成"},{"id":"032","industry":"零售与电商","scene":"会员流失","profile":"零售集团 CRM","pain":"会员复购下降但无预警机制","solution":"RFM 分群叠加流失预测，触发差异化召回策略","domain":"预测与优化","tech":"客户分群、Churn 模型","weeks":10,"cost":40,"result":"流失预警准确率 78%，召回转化率提升 11%","maturity":"规模化","difficulty":"标签体系不完整，触达渠道受限","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先做高价值会员分层，控制触达频次","entry":"以“会员悄悄流失才发现”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"会员运营;Churn;CRM"},{"id":"033","industry":"金融服务","scene":"供应链金融风控","profile":"供应链金融平台","pain":"核心企业链上中小企业授信缺乏可信数据","solution":"整合订单、发票、物流与回款数据构建图谱化风控模型","domain":"智能决策","tech":"知识图谱、图算法、风控模型","weeks":18,"cost":120,"result":"审批时效从 10 天降至 2 天，不良率控制在目标内","maturity":"试点验证","difficulty":"确权难、数据真实性与隐私边界敏感","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先从核心企业可控数据切入，明确授权边界","entry":"以“链上中小企业融资难”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"供应链金融;风控;图谱"},{"id":"034","industry":"金融服务","scene":"发票核验","profile":"企业财务共享中心","pain":"发票人工核验量大，重复报销风险","solution":"OCR 识别叠加规则校验与历史查重","domain":"流程自动化","tech":"OCR、规则引擎","weeks":6,"cost":28,"result":"单张核验时间下降 85%，重复票据拦截率提升","maturity":"规模化","difficulty":"票种多样，版式差异导致识别误差","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先覆盖主流票种，异常票据转人工","entry":"以“财务每天翻发票翻到眼花”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"发票;OCR;财务共享"},{"id":"035","industry":"金融服务","scene":"合同审查","profile":"银行公司业务部","pain":"贷款合同条款风险靠人工通读","solution":"用 RAG 检索条款库并标记偏离标准条款的风险点","domain":"知识与洞察","tech":"RAG、条款比对、NLP","weeks":12,"cost":60,"result":"单份合同审查从 3 小时降至 30 分钟","maturity":"试点验证","difficulty":"合同版本与法律口径需严格管控","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：以标准条款库为基准，律师终审高风险项","entry":"以“合同审不完还怕漏坑”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"合同审查;RAG;银行"},{"id":"036","industry":"金融服务","scene":"反欺诈","profile":"支付机构风控中心","pain":"欺诈交易识别滞后，误拦影响体验","solution":"构建交易图网络与实时异常评分模型","domain":"智能决策","tech":"图算法、实时特征、异常检测","weeks":16,"cost":100,"result":"欺诈损失下降 32%，误拦率下降 18%","maturity":"规模化","difficulty":"实时链路时延要求高，黑产对抗持续","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先做准实时评分，建立对抗样本迭代机制","entry":"以“盗刷拦不住、正常用户被误伤”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"反欺诈;图计算;支付"},{"id":"037","industry":"金融服务","scene":"投研助手","profile":"资产管理机构","pain":"研报与公告海量，分析师检索耗时","solution":"构建可溯源的投研知识库，支持问答与摘要生成","domain":"知识与洞察","tech":"RAG、Agent、文档解析","weeks":10,"cost":55,"result":"资料检索时间下降 65%，初稿产出更快","maturity":"试点验证","difficulty":"投研合规要求高，引用必须可追溯","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：每条回答附原文出处，禁止生成未引用结论","entry":"以“分析师一半时间花在找资料”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"投研;RAG;合规"},{"id":"038","industry":"金融服务","scene":"信用报告","profile":"商业银行支行","pain":"客户经理写信用报告耗时且不统一","solution":"结构化财务数据自动填充报告模板并生成风险提示","domain":"内容生成","tech":"LLM、模板引擎、数据抽取","weeks":8,"cost":42,"result":"报告撰写时间下降 60%，格式一致性提升","maturity":"规模化","difficulty":"不同分支口径不一，需符合监管格式","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：先固化模板与字段口径，保留客户经理复核","entry":"以“报告写到深夜还被退回”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"信用报告;LLM;银行"},{"id":"039","industry":"金融服务","scene":"应收账款融资","profile":"供应链金融服务商","pain":"确权与凭证流转慢，融资效率低","solution":"用区块链存证与 NLP 解析合同，自动核验应收账款真实性","domain":"流程自动化","tech":"区块链、NLP、电子凭证","weeks":16,"cost":90,"result":"单笔确权时间从 7 天降至 1 天","maturity":"试点验证","difficulty":"核心企业配合度是关键瓶颈","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先接入一家核心企业做闭环试点","entry":"以“应收账款确权要等一周”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"应收账款;区块链;确权"},{"id":"040","industry":"金融服务","scene":"客服质检","profile":"银行客服中心","pain":"合规抽检覆盖率不足 5%","solution":"ASR 转写全量通话并用规则加模型做质检","domain":"流程自动化","tech":"ASR、LLM 质检、规则引擎","weeks":10,"cost":50,"result":"质检覆盖率从 5% 提升至 100%，违规发现率提升","maturity":"规模化","difficulty":"方言与噪音影响转写，误报需复核","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先覆盖标准普通话场景，建立申诉复核机制","entry":"以“客服合规只能靠抽样碰运气”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"质检;ASR;银行"},{"id":"041","industry":"金融服务","scene":"反洗钱","profile":"银行合规部","pain":"可疑交易误报率高，人工排查疲惫","solution":"图网络识别资金归集与多层转账，叠加规则降低误报","domain":"智能决策","tech":"图分析、异常检测","weeks":16,"cost":95,"result":"误报量下降 40%，可疑线索质量提升","maturity":"试点验证","difficulty":"监管口径严格，模型可解释性要求高","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：保留完整规则链路与人工复核记录","entry":"以“反洗钱误报堆成山”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"AML;图分析;合规"},{"id":"042","industry":"金融服务","scene":"网点排班","profile":"银行零售网点","pain":"网点客流时段差异大，排班粗放","solution":"客流预测结合业务办理时长优化柜员排班","domain":"预测与优化","tech":"时序预测、排队模型","weeks":10,"cost":38,"result":"客户平均等待时间下降 25%，柜员利用率提升","maturity":"规模化","difficulty":"客流数据受节假日影响大","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先做城市网点样本，纳入节假日因子","entry":"以“网点排队长、柜员却闲着”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"排班;客流;银行"},{"id":"043","industry":"金融服务","scene":"财报解读","profile":"券商研究所","pain":"财报表格多，人工摘录易错","solution":"表格理解模型抽取关键指标并生成同比解读","domain":"知识与洞察","tech":"表格理解、LLM","weeks":8,"cost":35,"result":"单份财报处理从 4 小时降至 30 分钟","maturity":"试点验证","difficulty":"跨准则科目差异导致抽取错误","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：建立科目映射表，关键数字强制人工核对","entry":"以“财报一厚本摘到头晕”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"财报分析;表格理解;券商"},{"id":"044","industry":"金融服务","scene":"动产质押","profile":"物流金融公司","pain":"质押货物真实性难核验，货权风险高","solution":"IoT 传感与视觉核验结合电子台账做动态监管","domain":"视觉与感知","tech":"IoT、视觉核验、电子台账","weeks":14,"cost":85,"result":"货权纠纷下降 60%，监管人力减少一半","maturity":"试点验证","difficulty":"仓库配合与设备部署成本高","method":"先采集并标注典型缺陷样本，边缘侧小步试点，关注漏检率与误报率的平衡；本例要点：先选高价值品类与核心仓库部署","entry":"以“质押货物到底还在不在”切入，用“人工质检/巡检漏检风险”切入，争取一条产线或一个点位做 POC","tags":"动产质押;IoT;监管"},{"id":"045","industry":"企业IT与SAP","scene":"主数据治理","profile":"集团制造企业","pain":"物料主数据重复率高，一物多码","solution":"相似度匹配结合 LLM 归并建议，人工确认后合并","domain":"知识与洞察","tech":"实体识别、相似度、LLM","weeks":12,"cost":55,"result":"重复物料减少 30%，采购议价集中度提升","maturity":"规模化","difficulty":"合并影响历史单据，需谨慎回滚","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先做重复候选清单，制定合并影响评估规则","entry":"以“一物多码导致采购分散”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"主数据;SAP;治理"},{"id":"046","industry":"企业IT与SAP","scene":"月结自动化","profile":"集团财务共享中心","pain":"月结跨系统取数对账耗时 8 天","solution":"RPA 与 Agent 编排取数、校验与凭证生成","domain":"流程自动化","tech":"RPA、Agent、SAP 接口","weeks":14,"cost":70,"result":"月结周期从 8 天压缩至 3 天","maturity":"规模化","difficulty":"系统接口不稳定，异常场景需兜底","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先自动化高稳定环节，保留异常人工处理","entry":"以“每个月结都是通宵”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"月结;RPA;财务"},{"id":"047","industry":"企业IT与SAP","scene":"凭证录入","profile":"制造企业财务部门","pain":"发票与单据手工录入量大","solution":"OCR 识别并自动映射会计科目生成凭证草稿","domain":"流程自动化","tech":"OCR、LLM 科目映射","weeks":8,"cost":40,"result":"录入工时下降 70%，科目错误率下降","maturity":"规模化","difficulty":"科目映射规则需按公司定制","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先用历史凭证训练映射，异常金额人工复核","entry":"以“财务凭证录到手软”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"凭证;OCR;SAP"},{"id":"048","industry":"企业IT与SAP","scene":"BOM 校验","profile":"制造企业研发与工艺","pain":"BOM 版本错误导致生产返工","solution":"规则引擎叠加 LLM 检查层级、用量与替代料关系","domain":"智能决策","tech":"规则引擎、LLM、PLM 集成","weeks":10,"cost":45,"result":"BOM 错误导致的返工下降 50%","maturity":"试点验证","difficulty":"BOM 数据来源多，规则复杂","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先校验高频错误类型，逐步扩展规则覆盖","entry":"以“BOM 一错整条线返工”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"BOM;PLM;校验"},{"id":"049","industry":"企业IT与SAP","scene":"IT 服务台","profile":"大型企业 IT 部门","pain":"工单积压，重复问题反复处理","solution":"构建 IT 知识库问答与工单自动分类分派助手","domain":"对话与客服","tech":"RAG、意图识别、工单集成","weeks":10,"cost":45,"result":"一线解决率提升 35%，工单平均处理时长下降","maturity":"规模化","difficulty":"知识库文档陈旧，权限场景复杂","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：从 Top20 高频问题起步，建立文档更新机制","entry":"以“IT 服务台天天被问同样的问题”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"ITSM;RAG;工单"},{"id":"050","industry":"企业IT与SAP","scene":"权限合规","profile":"集团 IT 审计","pain":"职责分离 SoD 冲突排查靠人工","solution":"用规则引擎与角色关系图自动识别冲突授权","domain":"智能决策","tech":"规则引擎、图分析","weeks":12,"cost":60,"result":"权限冲突识别覆盖率提升 3 倍，审计准备时间减半","maturity":"试点验证","difficulty":"角色体系复杂，历史授权遗留多","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先梳理关键业务流程权限，分批处理冲突","entry":"以“审计前权限排查如临大敌”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"SoD;权限;审计"},{"id":"051","industry":"企业IT与SAP","scene":"数据迁移","profile":"集团 ERP 升级项目","pain":"迁移后数据对账靠抽样，风险高","solution":"自动化全量对账并结合 LLM 解释差异原因","domain":"流程自动化","tech":"数据比对、LLM、ETL","weeks":16,"cost":85,"result":"对账覆盖率从抽样 5% 提升至 100%","maturity":"规模化","difficulty":"历史数据脏乱，差异归因耗时","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先定关键对象清单，按重要性分级核对","entry":"以“ERP 上线最怕数据对不上”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"数据迁移;ERP;对账"},{"id":"052","industry":"企业IT与SAP","scene":"流程自动化","profile":"企业内部运营部门","pain":"跨系统审批与数据搬运占用大量工时","solution":"流程挖掘识别瓶颈后以 RPA 串联审批与录入","domain":"流程自动化","tech":"流程挖掘、RPA、低代码","weeks":10,"cost":42,"result":"单流程处理时长下降 55%，人工干预减少","maturity":"规模化","difficulty":"流程变更频繁，RPA 维护成本上升","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：优先稳定高频流程，建立 RPA 变更管理","entry":"以“流程全靠人工搬数据”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"流程挖掘;RPA;低代码"},{"id":"053","industry":"企业IT与SAP","scene":"物料描述标准化","profile":"离散制造企业","pain":"物料命名五花八门，搜索与归类困难","solution":"LLM 按规则生成标准描述并推荐分类码","domain":"内容生成","tech":"LLM、分类模型","weeks":8,"cost":32,"result":"标准命名覆盖率提升至 90%，物料检索效率提升","maturity":"规模化","difficulty":"历史名称含缩写与方言，规则难穷尽","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：先建立命名规范样例库，人工抽检新条目","entry":"以“物料名字各写各的”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"物料主数据;LLM;标准化"},{"id":"054","industry":"企业IT与SAP","scene":"跨系统对账","profile":"集团财务中心","pain":"多套系统间往来账差异核对耗时","solution":"Agent 自动拉取多方数据、匹配并输出差异清单","domain":"流程自动化","tech":"Agent、规则匹配、系统集成","weeks":12,"cost":60,"result":"对账时间从每周 2 天降至 2 小时","maturity":"试点验证","difficulty":"系统时间表不一致，匹配规则需持续调","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先限定单一往来类型，逐步扩展匹配规则","entry":"以“对账对到最后全是问号”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"对账;Agent;财务"},{"id":"055","industry":"企业IT与SAP","scene":"培训助手","profile":"集团 ERP 推广项目","pain":"用户培训成本高，上线后仍反复咨询","solution":"把操作手册与流程文档做成交互式问答助手","domain":"对话与客服","tech":"RAG、交互问答","weeks":6,"cost":25,"result":"培训场次减少 40%，上线后咨询量下降 50%","maturity":"规模化","difficulty":"操作流程 frequent 更新，答案需同步","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：建立文档发布与知识库同步机制","entry":"以“培训完大家还是不会用”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"培训;RAG;ERP"},{"id":"056","industry":"企业IT与SAP","scene":"运维根因","profile":"大型企业 IT 运维","pain":"告警风暴下故障定位平均 40 分钟","solution":"日志与拓扑关联分析，自动聚类告警并推荐根因","domain":"智能决策","tech":"AIOps、日志分析、拓扑","weeks":14,"cost":75,"result":"平均定位时间降至 8 分钟，重复告警下降 60%","maturity":"试点验证","difficulty":"日志格式不统一，历史故障标注缺失","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先接核心系统日志，积累故障标注样本","entry":"以“告警响成一片却找不出源头”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"AIOps;运维;根因"},{"id":"057","industry":"人力资源","scene":"简历筛选","profile":"快速成长型企业","pain":"校招简历量激增，初筛耗时且标准不一","solution":"结构化抽取简历并与岗位画像匹配打分","domain":"知识与洞察","tech":"NLP 抽取、匹配模型","weeks":8,"cost":28,"result":"初筛时间下降 70%，进入面试候选人质量提升","maturity":"规模化","difficulty":"评分标准需与业务对齐，避免偏差","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先明确岗位硬性与软性条件，人工复核边界样本","entry":"以“简历堆成山看不完”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"招聘;NLP;人才匹配"},{"id":"058","industry":"人力资源","scene":"员工问答","profile":"集团人力资源部","pain":"员工反复咨询社保、假期等政策","solution":"搭建 HR 政策知识库与问答机器人，支持分地区规则","domain":"对话与客服","tech":"RAG、多轮问答","weeks":6,"cost":22,"result":"HR 重复咨询下降 60%，员工满意度提升","maturity":"规模化","difficulty":"政策更新频繁，地区差异大","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：建立政策发布同步机制，标注适用地区","entry":"以“HR 天天回答同样的问题”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"HR问答;RAG;政策"},{"id":"059","industry":"人力资源","scene":"离职预警","profile":"科技企业 HRBP","pain":"核心人才流失后才知情","solution":"结合绩效、 Engagement 与行为数据建立流失预警","domain":"预测与优化","tech":"Churn 模型、特征工程","weeks":12,"cost":45,"result":"离职提前 3 个月预警准确率 72%","maturity":"试点验证","difficulty":"员工隐私与数据使用边界敏感","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：限定合规数据范围，以团队维度输出结果","entry":"以“核心骨干突然提离职”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"人才保留;Churn;HR"},{"id":"060","industry":"人力资源","scene":"培训内容生成","profile":"制造企业培训部门","pain":"课程开发周期长，内容更新滞后","solution":"按岗位能力模型生成课件大纲、讲义与测评题","domain":"内容生成","tech":"LLM、模板引擎","weeks":6,"cost":25,"result":"课程开发周期缩短 65%，覆盖岗位数翻倍","maturity":"规模化","difficulty":"内容准确性需业务专家把关","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：建立专家审核流程，先做通用能力课程","entry":"以“课程开发永远跟不上业务变化”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"培训;内容生成;能力模型"},{"id":"061","industry":"人力资源","scene":"绩效评语","profile":"大型企业 HR","pain":"管理者写绩效评语耗时且口径不一","solution":"基于绩效事实生成评语草稿并提供合规提示","domain":"内容生成","tech":"LLM、合规校验","weeks":6,"cost":20,"result":"评语撰写时间下降 60%，表述一致性提升","maturity":"试点验证","difficulty":"生成内容可能失真或带有偏见","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：以事实数据为唯一输入，管理者终审","entry":"以“年底评语写到崩溃”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"绩效;LLM;HR"},{"id":"062","industry":"人力资源","scene":"JD 优化","profile":"招聘团队","pain":"岗位描述吸引力不足，投递量低","solution":"结合投递与转化数据优化 JD 表述与渠道投放建议","domain":"内容生成","tech":"LLM、效果数据分析","weeks":6,"cost":22,"result":"重点岗位投递量提升 30%","maturity":"试点验证","difficulty":"效果数据样本小，归因困难","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：选高频岗位做 A/B 测试，积累有效表述","entry":"以“JD 发了没人投”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"招聘;JD;效果优化"},{"id":"063","industry":"人力资源","scene":"满意度洞察","profile":"集团 HR","pain":"员工调研开放文本量大，分析滞后","solution":"对调研文本做主题聚类与情绪分析，输出部门洞察","domain":"知识与洞察","tech":"NLP、情感分析、主题模型","weeks":8,"cost":30,"result":"分析周期从 3 周降至 2 天，问题定位更准","maturity":"规模化","difficulty":"匿名文本可能含敏感信息","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：按团队粒度聚合，避免个体识别","entry":"以“问卷收上来却读不完”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"员工调研;NLP;洞察"},{"id":"064","industry":"人力资源","scene":"人才盘点","profile":"集团人才发展部","pain":"人才标签依赖主观评价，盘点评据不足","solution":"整合绩效、项目与技能数据构建人才知识图谱","domain":"知识与洞察","tech":"知识图谱、LLM","weeks":14,"cost":65,"result":"盘点准备时间下降 50%，继任候选人识别更清晰","maturity":"试点验证","difficulty":"数据来源分散，评价口径敏感","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先做单一业务单元试点，明确数据使用授权","entry":"以“人才盘点全靠印象打分”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"人才盘点;图谱;继任"},{"id":"065","industry":"人力资源","scene":"面试纪要","profile":"招聘团队","pain":"面试记录靠手记，结构化程度低","solution":"会议转写自动生成结构化纪要与候选人对比表","domain":"内容生成","tech":"ASR、LLM 摘要","weeks":4,"cost":18,"result":"纪要整理时间下降 80%，候选人对比更客观","maturity":"规模化","difficulty":"面试隐私与录音授权需规范","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：明确告知并获得授权，纪要限定访问范围","entry":"以“面试完记录全是潦草笔记”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"面试;ASR;纪要"},{"id":"066","industry":"人力资源","scene":"考勤分析","profile":"制造企业 HR","pain":"加班异常与工时合规风险难以及时发现","solution":"多源考勤数据建模，识别异常模式并推送预警","domain":"预测与优化","tech":"异常检测、规则引擎","weeks":8,"cost":32,"result":"异常工时发现提前 2 周，合规整改更及时","maturity":"规模化","difficulty":"考勤规则复杂，跨厂区口径不同","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先统一口径与阈值，按厂区逐步推广","entry":"以“加班数据出了事才知道”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"考勤;异常检测;合规"},{"id":"067","industry":"医疗健康","scene":"影像辅助","profile":"三甲医院放射科","pain":"阅片量大，基层阅片能力不足","solution":"部署影像 AI 做病灶筛查与优先级排序","domain":"视觉与感知","tech":"医学影像模型","weeks":16,"cost":100,"result":"阅片效率提升 30%，微小病灶检出率提升","maturity":"试点验证","difficulty":"医疗器械合规与责任界定复杂","method":"先采集并标注典型缺陷样本，边缘侧小步试点，关注漏检率与误报率的平衡；本例要点：先做辅助提示定位，医生最终判读","entry":"以“影像科每天看到眼花”切入，用“人工质检/巡检漏检风险”切入，争取一条产线或一个点位做 POC","tags":"影像AI;医疗;筛查"},{"id":"068","industry":"医疗健康","scene":"病历结构化","profile":"医院病案室","pain":"非结构化病历难以用于科研统计","solution":"NLP 抽取诊断、用药与检验指标形成结构化数据","domain":"知识与洞察","tech":"医学NLP、实体抽取","weeks":12,"cost":60,"result":"结构化准确率 90%，科研数据准备周期减半","maturity":"试点验证","difficulty":"病历书写差异大，术语标准不统一","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先统一术语体系，抽取结果需人工抽检","entry":"以“病历全在自由文本里”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"病历结构化;NLP;科研"},{"id":"069","industry":"医疗健康","scene":"智能导诊","profile":"医院门诊","pain":"患者分诊不准，门诊秩序混乱","solution":"基于症状问答与科室知识库做导诊与预约引导","domain":"对话与客服","tech":"多轮对话、医学知识库","weeks":10,"cost":45,"result":"导诊准确率 85%，无效挂号下降","maturity":"试点验证","difficulty":"医疗建议边界严格，不能越权诊断","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：限定分诊范围并明确免责提示","entry":"以“患者挂号挂错科”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"导诊;对话;医疗"},{"id":"070","industry":"医疗健康","scene":"文献挖掘","profile":"创新药企研发部","pain":"海量文献与专利无法及时消化","solution":"构建文献知识库，按靶点与适应症做检索与摘要","domain":"知识与洞察","tech":"RAG、文献解析","weeks":10,"cost":50,"result":"文献调研时间下降 60%，线索发现更快","maturity":"规模化","difficulty":"专业术语与结论需严格溯源","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：每条摘要保留出处，专家复核关键结论","entry":"以“文献多到根本读不完”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"药物研发;RAG;文献"},{"id":"071","industry":"医疗健康","scene":"医保审核","profile":"医保经办机构","pain":"违规用药与过度诊疗识别滞后","solution":"规则引擎结合异常就医模式识别可疑单据","domain":"智能决策","tech":"规则引擎、图分析","weeks":14,"cost":75,"result":"疑点识别覆盖率提升 2 倍，人工复核聚焦高价值项","maturity":"规模化","difficulty":"规则更新频繁，误判可能影响机构","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先做疑点提示而非直接拒付，保留复核机制","entry":"以“医保基金监管压力大”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"医保控费;风控;规则"},{"id":"072","industry":"医疗健康","scene":"患者随访","profile":"医院慢病管理中心","pain":"出院随访覆盖率低，人工外呼成本高","solution":"智能外呼机器人按病种随访并识别高危反馈","domain":"对话与客服","tech":"语音机器人、ASR、意图识别","weeks":10,"cost":48,"result":"随访覆盖率从 30% 提升至 85%","maturity":"规模化","difficulty":"语音交互需照顾老年患者","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：简化话术并设置人工回访通道","entry":"以“出院病人随访根本打不完”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"随访;语音机器人;慢病"},{"id":"073","industry":"医疗健康","scene":"试验匹配","profile":"医院临床研究部","pain":"临床试验入组依赖人工筛查，速度慢","solution":"从病历中抽取入排条件并自动匹配试验项目","domain":"知识与洞察","tech":"NLP 抽取、规则匹配","weeks":12,"cost":55,"result":"入组筛查时间下降 65%，匹配准确率提升","maturity":"试点验证","difficulty":"入排标准复杂，伦理合规要求高","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先做单病种试验，研究者最终确认","entry":"以“试验入组总赶不上进度”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"临床试验;匹配;NLP"},{"id":"074","industry":"医疗健康","scene":"设备维护","profile":"医院设备科","pain":"设备故障影响临床，维护被动","solution":"采集设备运行数据做故障预测与保养提醒","domain":"预测与优化","tech":"IoT、异常检测","weeks":14,"cost":60,"result":"设备故障停机下降 35%，维护计划更可控","maturity":"试点验证","difficulty":"设备品牌多、接口不开放","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先接高值设备，建立厂商数据协作","entry":"以“设备一坏临床就停摆”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"医疗设备;预测性维护;IoT"},{"id":"075","industry":"物流运输","scene":"干线配载","profile":"第三方物流企业","pain":"回程空载率高，单位运输成本高","solution":"结合订单与车型约束优化配载与往返路线","domain":"预测与优化","tech":"运筹优化、地图","weeks":12,"cost":55,"result":"空载率下降 14 个百分点，单吨公里成本下降 8%","maturity":"规模化","difficulty":"承运商执行偏差大","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先用历史运单测算收益，配套司机激励","entry":"以“回程车总是空着跑”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"干线运输;配载;优化"},{"id":"076","industry":"物流运输","scene":"末端路径","profile":"快递末端网点","pain":"快递员路径重复，派送时长高","solution":"基于订单密度与路况动态优化派送顺序","domain":"预测与优化","tech":"路径优化、强化学习","weeks":10,"cost":45,"result":"人均派送件数提升 18%，重复路段减少","maturity":"试点验证","difficulty":"实时路况与投递窗口约束多","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先固定网点区域试点，允许快递员微调","entry":"以“快递员一天走很多冤枉路”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"末端配送;路径;快递"},{"id":"077","industry":"物流运输","scene":"运单录入","profile":"物流信息部","pain":"运单手工录入慢且错误率高","solution":"OCR 识别运单并自动校验与写入系统","domain":"流程自动化","tech":"OCR、LLM 校验","weeks":6,"cost":28,"result":"录入效率提升 3 倍，字段错误率下降 70%","maturity":"规模化","difficulty":"运单版式多样，手写体识别难","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先覆盖打印运单，异常件转人工","entry":"以“运单录到手抽筋”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"运单;OCR;物流"},{"id":"078","industry":"物流运输","scene":"机器人调度","profile":"电商自动化仓","pain":"AGV 调度冲突，效率不稳","solution":"多智能体调度算法优化任务分配与路径避让","domain":"智能决策","tech":"多智能体、路径规划","weeks":16,"cost":95,"result":"仓内拣选效率提升 25%，拥堵明显减少","maturity":"试点验证","difficulty":"设备异构，系统实时性要求高","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先在单区域仿真验证，再小批量上线","entry":"以“AGV 总在堵车”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"AGV;调度;仓储"},{"id":"079","industry":"物流运输","scene":"冷链预警","profile":"生鲜供应链企业","pain":"温度断链难以及时发现，货损高","solution":"IoT 温度监测叠加异常检测，实时告警并追溯责任","domain":"视觉与感知","tech":"IoT、异常检测","weeks":10,"cost":42,"result":"货损率下降 30%，责任界定有据可依","maturity":"规模化","difficulty":"传感器覆盖与校准成本高","method":"先采集并标注典型缺陷样本，边缘侧小步试点，关注漏检率与误报率的平衡；本例要点：先覆盖高价值品类，建立数据存证","entry":"以“冷链断链只能事后发现”切入，用“人工质检/巡检漏检风险”切入，争取一条产线或一个点位做 POC","tags":"冷链;IoT;预警"},{"id":"080","industry":"物流运输","scene":"运费稽核","profile":"制造企业物流部","pain":"运费账单条目繁杂，多付与争议频发","solution":"规则引擎匹配合同条款、运单与账单自动稽核","domain":"流程自动化","tech":"规则引擎、数据匹配","weeks":10,"cost":40,"result":"异常费用拦截率提升，年避免损失可观","maturity":"规模化","difficulty":"承运商报价结构复杂","method":"先做流程挖掘识别瓶颈环节，再以点状自动化验证收益，逐步打通系统接口；本例要点：先覆盖标准线路，异常项人工复核","entry":"以“运费账单看不出对错”切入，用“跨系统手工搬运数据的工时”切入，画出流程瓶颈图后再报方案","tags":"运费稽核;规则;物流"},{"id":"081","industry":"物流运输","scene":"司机排班","profile":"运输企业运营部","pain":"排班不合理导致疲劳驾驶与超时","solution":"结合工时法规与运输任务优化排班","domain":"预测与优化","tech":"约束优化、工时规则","weeks":10,"cost":38,"result":"违规工时下降 50%，准点率提升","maturity":"试点验证","difficulty":"司机偏好与法规约束冲突","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先做合规硬约束，再逐步考虑偏好","entry":"以“排班表总是顾此失彼”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"司机排班;合规;优化"},{"id":"082","industry":"物流运输","scene":"货物追踪客服","profile":"快运企业客服中心","pain":"查件咨询占比高，人工跨系统查询","solution":"对话机器人对接轨迹系统自动答复并主动推送异常","domain":"对话与客服","tech":"Agent、系统对接","weeks":8,"cost":35,"result":"查件人工量下降 70%，异常主动通知提升体验","maturity":"规模化","difficulty":"轨迹数据延迟导致答复不准","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：设置置信阈值，异常自动转人工","entry":"以“客服天天回答货到哪了”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"货物追踪;Agent;客服"},{"id":"083","industry":"能源公用事业","scene":"负荷预测","profile":"省级电网调度","pain":"供需匹配依赖经验，峰谷压力大","solution":"多因子时序预测提升日与周负荷预测精度","domain":"预测与优化","tech":"时序模型、气象因子","weeks":14,"cost":80,"result":"短期负荷预测误差下降 25%，调度更从容","maturity":"规模化","difficulty":"极端天气导致分布漂移","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：建立异常天气下降级策略与人工兜底","entry":"以“负荷预测不准调度很被动”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"电力负荷;预测;电网"},{"id":"084","industry":"能源公用事业","scene":"功率预测","profile":"新能源发电企业","pain":"光伏功率波动影响并网考核","solution":"融合气象预报与历史出力做超短期功率预测","domain":"预测与优化","tech":"气象模型、时序预测","weeks":12,"cost":65,"result":"预测误差下降 20%，考核罚金减少","maturity":"规模化","difficulty":"云量变化快，气象数据精度有限","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：多气象源融合并输出置信区间","entry":"以“并网考核总被波动拖累”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"光伏;功率预测;新能源"},{"id":"085","industry":"能源公用事业","scene":"无人机巡检","profile":"电网运维单位","pain":"线路巡检人工成本高，危险区段难覆盖","solution":"无人机影像识别绝缘子缺陷、异物与树障","domain":"视觉与感知","tech":"目标检测、无人机影像","weeks":14,"cost":75,"result":"巡检效率提升 3 倍，隐患发现率提升","maturity":"试点验证","difficulty":"复杂背景误报率高","method":"先采集并标注典型缺陷样本，边缘侧小步试点，关注漏检率与误报率的平衡；本例要点：先做典型缺陷类目，人工复核告警","entry":"以“巡检人员爬山越岭太辛苦”切入，用“人工质检/巡检漏检风险”切入，争取一条产线或一个点位做 POC","tags":"无人机巡检;视觉;电网"},{"id":"086","industry":"能源公用事业","scene":"用水异常","profile":"城市水务公司","pain":"管网漏损与异常用水发现滞后","solution":"按区域与用户群建立用水基线与异常检测","domain":"预测与优化","tech":"异常检测、时序基线","weeks":12,"cost":50,"result":"异常发现提前 2 周，漏损率下降 5 个百分点","maturity":"试点验证","difficulty":"水表数据质量参差","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先做 DMA 分区试点，过滤数据异常","entry":"以“水漏了很久才发现”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"水务;漏损;异常检测"},{"id":"087","industry":"能源公用事业","scene":"交易策略","profile":"售电公司","pain":"现货价格波动大，报价靠经验","solution":"价格预测结合负荷与机组约束给出报价建议","domain":"智能决策","tech":"价格预测、优化模型","weeks":16,"cost":90,"result":"报价收益提升 8%，极端价格损失减少","maturity":"概念验证","difficulty":"市场规则变化快，风险敞口大","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先做模拟盘验证，严格设置风险限额","entry":"以“电价波动全凭交易员感觉”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"电力交易;预测;优化"},{"id":"088","industry":"能源公用事业","scene":"告警压缩","profile":"变电站运维中心","pain":"告警风暴淹没关键信息","solution":"日志语义聚类与知识图谱关联，压缩并定位根因","domain":"知识与洞察","tech":"NLP 聚类、知识图谱","weeks":12,"cost":60,"result":"告警量下降 70%，故障处置时间减半","maturity":"试点验证","difficulty":"设备型号多，知识库建设量大","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先做主变与保护设备，逐步扩展","entry":"以“告警太多等于没有告警”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"AIOps;告警;电网"},{"id":"089","industry":"教育培训","scene":"备课助手","profile":"职业教育机构","pain":"教师备课重复劳动多，资源分散","solution":"基于课程大纲与校本资源生成教案与课件初稿","domain":"内容生成","tech":"RAG、文档生成","weeks":6,"cost":22,"result":"备课时间下降 50%，课件标准化提升","maturity":"规模化","difficulty":"教学内容准确性与版权需把关","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：建立校本资源库与教师审核环节","entry":"以“老师备课要到半夜”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"备课;RAG;教育"},{"id":"090","industry":"教育培训","scene":"作业批改","profile":"中小学与培训机构","pain":"客观题与作文批改工作量大","solution":"OCR 加 NLP 批改客观题，作文给辅助评分建议","domain":"视觉与感知","tech":"OCR、NLP 评分","weeks":8,"cost":30,"result":"批改时间下降 60%，反馈更及时","maturity":"试点验证","difficulty":"作文评分主观性强，需教师复核","method":"先采集并标注典型缺陷样本，边缘侧小步试点，关注漏检率与误报率的平衡；本例要点：先做客观题自动化，作文仅做辅助提示","entry":"以“作业堆成山批不完”切入，用“人工质检/巡检漏检风险”切入，争取一条产线或一个点位做 POC","tags":"批改;OCR;教育"},{"id":"091","industry":"教育培训","scene":"学习路径","profile":"在线教育平台","pain":"课程推荐千人一面，完课率低","solution":"知识图谱刻画知识点关系，按掌握度推荐学习路径","domain":"智能决策","tech":"知识图谱、推荐算法","weeks":12,"cost":50,"result":"完课率提升 15%，学习时长提升","maturity":"试点验证","difficulty":"知识点颗粒度设计耗时","method":"把决策规则显式化并保留人工复核回路，用仿真或影子运行验证策略后再上线；本例要点：先做单一学科知识图谱，逐步扩展","entry":"以“学生学得像无头苍蝇”切入，用“现有排程/调度规则靠人拍板”的效率损失切入，先做影子决策对比","tags":"个性化学习;知识图谱;推荐"},{"id":"092","industry":"教育培训","scene":"招生咨询","profile":"职业培训机构","pain":"招生季咨询量大，重复问答多","solution":"招生政策与课程知识库驱动咨询机器人","domain":"对话与客服","tech":"RAG、多轮对话","weeks":6,"cost":20,"result":"人工咨询量下降 55%，线索转化提升","maturity":"规模化","difficulty":"政策与优惠频繁变化","method":"从高频标准问题切入，以知识库问答兜底并设置转人工阈值，持续用日志迭代；本例要点：建立信息发布同步流程，复杂问题转人工","entry":"以“招生季电话接不过来”切入，用“高频重复咨询占客服工作量”切入，以一周日志做可行性快评","tags":"招生;客服;教育"},{"id":"093","industry":"教育培训","scene":"学情报告","profile":"教育集团教研组","pain":"学情数据零散，分析报告靠手工","solution":"整合作业与考试数据生成班级与个人学情报告","domain":"知识与洞察","tech":"BI、LLM 解读","weeks":8,"cost":32,"result":"报告生成从一周降至实时，教学干预更及时","maturity":"规模化","difficulty":"数据口径不统一，指标定义争议","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先统一指标字典，按年级逐步推广","entry":"以“成绩出来才知道哪里没学好”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"学情分析;BI;教育"},{"id":"094","industry":"建筑工程","scene":"图纸审查","profile":"设计院与施工单位","pain":"图纸错漏碰缺导致返工","solution":"视觉模型与规则识别冲突与缺漏，辅助人工审查","domain":"视觉与感知","tech":"图纸识别、规则引擎","weeks":14,"cost":70,"result":"图纸问题发现率提升 40%，返工减少","maturity":"试点验证","difficulty":"图纸格式与标准差异大","method":"先采集并标注典型缺陷样本，边缘侧小步试点，关注漏检率与误报率的平衡；本例要点：先做标准建筑面积较规范的图纸，人工确认","entry":"以“图纸问题到工地才发现”切入，用“人工质检/巡检漏检风险”切入，争取一条产线或一个点位做 POC","tags":"图纸审查;视觉;建筑"},{"id":"095","industry":"建筑工程","scene":"安全监控","profile":"施工现场项目部","pain":"安全违规靠安全员巡查","solution":"视频识别未戴安全帽、临边越界与明火作业","domain":"视觉与感知","tech":"视频分析、行为识别","weeks":10,"cost":45,"result":"违规发现及时率提升 65%，隐患整改更快","maturity":"试点验证","difficulty":"工地环境复杂，夜间误报多","method":"先采集并标注典型缺陷样本，边缘侧小步试点，关注漏检率与误报率的平衡；本例要点：先聚焦高风险区域，告警分级推送","entry":"以“工地安全全靠人盯”切入，用“人工质检/巡检漏检风险”切入，争取一条产线或一个点位做 POC","tags":"工地安全;视觉;EHS"},{"id":"096","industry":"建筑工程","scene":"造价估算","profile":"工程造价咨询公司","pain":"估算依赖个人经验，偏差大","solution":"基于历史项目特征做造价预测与指标对比","domain":"预测与优化","tech":"回归模型、案例推理","weeks":12,"cost":55,"result":"估算偏差下降 20%，编制时间缩短一半","maturity":"试点验证","difficulty":"项目特征差异大，数据标准化不足","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先积累标准项目库，按工程类型分模型","entry":"以“造价估算全凭老工程师手感”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"造价;预测;工程"},{"id":"097","industry":"建筑工程","scene":"进度风险","profile":"工程总承包企业","pain":"项目延期频发，风险发现晚","solution":"整合进度、天气与资源数据预测延期概率","domain":"预测与优化","tech":"时序预测、风险模型","weeks":14,"cost":60,"result":"延期预警提前 3 周，项目准时交付率提升","maturity":"概念验证","difficulty":"项目数据填报不及时","method":"先统一历史数据口径与预测粒度，选单场景做基线对照，达标后再嵌入计划流程；本例要点：先做关键节点结构化填报，逐步扩展","entry":"以“项目延期总是最后一刻才知道”切入，用“预测偏差带来的库存与缺货成本”算账，推动业务部门共同立项","tags":"项目进度;风险预测;工程"},{"id":"098","industry":"专业服务","scene":"知识助手","profile":"管理咨询公司","pain":"项目知识散落，复用率低","solution":"构建项目知识库与问答助手，按行业与方法论检索","domain":"知识与洞察","tech":"RAG、Agent、知识治理","weeks":10,"cost":50,"result":"资料检索时间下降 60%，新顾问上手更快","maturity":"规模化","difficulty":"知识分类与权限边界复杂","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：先沉淀高频方法论，明确项目权限隔离","entry":"以“经验都在个人电脑里”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"知识管理;RAG;咨询"},{"id":"099","industry":"专业服务","scene":"投标生成","profile":"IT 服务与咨询企业","pain":"投标响应文档编写耗时且易漏项","solution":"基于标书解析与方案库自动生应标初稿与检查清单","domain":"内容生成","tech":"RAG、文档生成、规则检查","weeks":8,"cost":38,"result":"投标文件编写时间下降 65%，漏项明显减少","maturity":"规模化","difficulty":"评分点理解偏差影响命中率","method":"先固化模板与事实来源，采用检索增强与合规校验双层机制，人工终审后发布；本例要点：先做评分点解析模板，商务与技术人工终审","entry":"以“投标季全员加班写文档”切入，用“重复性文档编写占用专业人员时间”切入，现场演示一份真实文档","tags":"投标;文档生成;RAG"},{"id":"100","industry":"专业服务","scene":"客户洞察","profile":"市场研究机构","pain":"调研数据多，洞察报告产出慢","solution":"多源数据整合与 LLM 辅助生成图表解读和报告初稿","domain":"知识与洞察","tech":"数据分析、LLM、可视化","weeks":10,"cost":48,"result":"报告产出周期缩短 50%，洞察维度更完整","maturity":"试点验证","difficulty":"结论需严格溯源，避免模型臆测","method":"先梳理知识资产与权限边界，构建可溯源的检索问答，再扩展到分析类任务；本例要点：每个结论关联数据出处，分析师终审","entry":"以“调研做完了报告还没写出来”切入，用“知识散落、老师傅经验难继承”切入，从一个高频查询场景做样板","tags":"客户洞察;报告;研究"}]</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('case-data').textContent);
+  var $ = function(id){return document.getElementById(id)};
+  var state = {q:'',ind:'',dom:'',mat:''};
+
+  function uniq(field){
+    var out=[],seen={};
+    DATA.forEach(function(c){if(!seen[c[field]]){seen[c[field]]=1;out.push(c[field])}});
+    return out;
+  }
+  function fillSelect(id, values){
+    var el=$(id);
+    values.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)});
+  }
+  fillSelect('f-ind', uniq('industry').sort());
+  fillSelect('f-dom', uniq('domain').sort());
+  fillSelect('f-mat', ['规模化','试点验证','概念验证']);
+
+  var industries = uniq('industry').sort(function(a,b){
+    return DATA.filter(function(c){return c.industry===b}).length - DATA.filter(function(c){return c.industry===a}).length;
+  });
+  var domains = uniq('domain').sort(function(a,b){
+    return DATA.filter(function(c){return c.domain===b}).length - DATA.filter(function(c){return c.domain===a}).length;
+  });
+
+  function statCard(n,label){
+    return '<div class="stat"><b>'+n+'</b><small>'+label+'</small></div>';
+  }
+  $('stats').innerHTML =
+    statCard(DATA.length,'典型案例') +
+    statCard(industries.length,'覆盖行业') +
+    statCard(domains.length,'核心能力域') +
+    statCard((DATA.reduce(function(s,c){return s+c.weeks},0)/DATA.length).toFixed(1),'平均周期(周)') +
+    statCard(Math.round(DATA.reduce(function(s,c){return s+c.cost},0)/DATA.length),'平均投入(万元)');
+
+  function drawDist(target, field, values){
+    var max = Math.max.apply(null, values.map(function(v){return DATA.filter(function(c){return c[field]===v}).length}));
+    $(target).innerHTML = values.map(function(v){
+      var n = DATA.filter(function(c){return c[field]===v}).length;
+      return '<div class="bar-row" data-value="'+v+'" data-field="'+field+'" style="cursor:pointer" title="点击筛选 '+v+'">'+
+        '<span class="lbl">'+v+'</span><span class="bar-track"><span class="bar-fill" style="width:'+(n/max*100)+'%"></span></span>'+
+        '<span class="num">'+n+'</span></div>';
+    }).join('');
+  }
+  drawDist('dist-ind','industry',industries);
+  drawDist('dist-dom','domain',domains);
+
+  ['dist-ind','dist-dom'].forEach(function(id){
+    $(id).addEventListener('click', function(e){
+      var row = e.target.closest('.bar-row'); if(!row) return;
+      var field=row.dataset.field, value=row.dataset.value;
+      var sel = field==='industry' ? $('f-ind') : $('f-dom');
+      sel.value = (sel.value===value ? '' : value);
+      state[field==='industry'?'ind':'dom'] = sel.value;
+      render();
+      window.scrollTo({top:document.querySelector('.controls').offsetTop,behavior:'smooth'});
+    });
+  });
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+
+  function matClass(m){return m==='规模化'?'':(m==='试点验证'?' m2':' m3')}
+
+  function card(c){
+    var tags = c.tags.split(';').filter(Boolean).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('');
+    return '<article class="card" data-id="'+c.id+'">'+
+      '<div class="card-head"><span class="badge ind">'+esc(c.industry)+'</span>'+
+      '<span class="badge dom">'+esc(c.domain)+'</span>'+
+      '<span class="badge mat'+matClass(c.maturity)+'">'+esc(c.maturity)+'</span>'+
+      '<span class="id">#'+esc(c.id)+'</span></div>'+
+      '<h3 class="scene">'+esc(c.scene)+'</h3>'+
+      '<p class="profile">'+esc(c.profile)+' · '+c.weeks+' 周 · 约 '+c.cost+' 万元</p>'+
+      '<div class="field"><span class="k">核心痛点</span><p class="v">'+esc(c.pain)+'</p></div>'+
+      '<div class="field"><span class="k">AI 解决方案</span><p class="v">'+esc(c.solution)+'</p></div>'+
+      '<div class="result"><span class="k">量化成效</span><p class="v">'+esc(c.result)+'</p></div>'+
+      '<div class="detail">'+
+        '<div class="field"><span class="k">关键技术 / 工具</span><p class="v">'+esc(c.tech)+'</p></div>'+
+        '<div class="field"><span class="k">落地难点</span><p class="v">'+esc(c.difficulty)+'</p></div>'+
+        '<div class="field"><span class="k">可复用方法论</span><p class="v">'+esc(c.method)+'</p></div>'+
+        '<div class="field"><span class="k">咨询切入点</span><p class="v">'+esc(c.entry)+'</p></div>'+
+      '</div>'+
+      '<div class="tags">'+tags+'</div>'+
+      '<div class="hint">点击展开 / 收起详情</div>'+
+    '</article>';
+  }
+
+  function matches(c){
+    if(state.ind && c.industry!==state.ind) return false;
+    if(state.dom && c.domain!==state.dom) return false;
+    if(state.mat && c.maturity!==state.mat) return false;
+    if(state.q){
+      var hay = [c.id,c.industry,c.scene,c.profile,c.pain,c.solution,c.domain,c.tech,c.result,c.maturity,c.difficulty,c.method,c.entry,c.tags].join(' ').toLowerCase();
+      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for(var i=0;i<terms.length;i++){if(hay.indexOf(terms[i])<0) return false}
+    }
+    return true;
+  }
+
+  var filtered = DATA;
+  function render(){
+    filtered = DATA.filter(matches);
+    $('grid').innerHTML = filtered.map(card).join('');
+    $('empty').style.display = filtered.length ? 'none' : 'block';
+    $('count').innerHTML = '显示 <b>'+filtered.length+'</b> / '+DATA.length+' 例';
+    $('subtitle').textContent = '点击卡片展开详情 · 共 '+filtered.length+' 例';
+  }
+  render();
+
+  $('grid').addEventListener('click', function(e){
+    var el = e.target.closest('.card'); if(!el) return;
+    el.classList.toggle('open');
+  });
+
+  $('q').addEventListener('input', function(){state.q=this.value.trim();render()});
+  [['f-ind','ind'],['f-dom','dom'],['f-mat','mat']].forEach(function(p){
+    $(p[0]).addEventListener('change',function(){state[p[1]]=this.value;render()});
+  });
+  $('reset').addEventListener('click',function(){
+    state={q:'',ind:'',dom:'',mat:''};
+    $('q').value=''; $('f-ind').value=''; $('f-dom').value=''; $('f-mat').value='';
+    render();
+  });
+  $('export').addEventListener('click',function(){
+    var cols=[['id','编号'],['industry','行业'],['scene','业务场景'],['profile','企业画像'],['pain','核心痛点'],
+      ['solution','AI解决方案'],['domain','核心能力域'],['tech','关键技术'],['weeks','实施周期(周)'],['cost','投入(万元)'],
+      ['result','量化成效'],['maturity','成熟度'],['difficulty','落地难点'],['method','可复用方法论'],['entry','咨询切入点'],['tags','标签']];
+    function cell(v){var s=String(v==null?'':v);return '"'+s.replace(/"/g,'""')+'"'}
+    var csv='\ufeff'+cols.map(function(c){return cell(c[1])}).join(',')+'\n'+
+      filtered.map(function(r){return cols.map(function(c){return cell(r[c[0]])}).join(',')}).join('\n');
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download='AI咨询案例库_'+filtered.length+'例.csv';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  });
+})();
+</script>
+</body>
+</html>
